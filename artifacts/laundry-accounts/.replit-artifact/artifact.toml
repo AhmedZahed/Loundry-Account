@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "حسابات المغسلة"
+description = "لوحة حسابات عربية للمغسلة لتسجيل الإيرادات والمصروفات الأسبوعية، متابعة دخل الشبكة والكاش، وإدارة البنود الإدارية مع تقارير صافي الربح."
+version = "1.0.0"
+id = "artifacts/laundry-accounts"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22341
+
+[services.development]
+run = "pnpm --filter @workspace/laundry-accounts run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/laundry-accounts", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/laundry-accounts/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22341"
+BASE_PATH = "/"
